@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Patch Downloader</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #24292f;
+      margin: 0;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #656d76;
+      margin: 4px 0 0 0;
+    }
+    .status {
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .status.active {
+      background-color: #dafbe1;
+      color: #116329;
+      border: 1px solid #46954a;
+    }
+    .status.inactive {
+      background-color: #fff8dc;
+      color: #9a6700;
+      border: 1px solid #d1242f;
+    }
+    .info {
+      font-size: 12px;
+      color: #656d76;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 class="title">GitHub Patch Downloader</h1>
+    <p class="subtitle">为GitHub commit生成patch文件</p>
+  </div>
+  
+  <div id="status" class="status">
+    <div id="status-text">检查当前页面...</div>
+  </div>
+  
+  <div class="info">
+    <p>此插件会在GitHub的commit页面自动添加"下载Patch"按钮。</p>
+    <p>支持的页面格式：<br>
+    github.com/{owner}/{repo}/commit/{sha}</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

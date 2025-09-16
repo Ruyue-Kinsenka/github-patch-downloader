@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Patch Downloader - 测试指南</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f6f8fa;
+            border-radius: 8px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+        }
+        .test-section h3 {
+            color: #0366d6;
+            margin-top: 0;
+        }
+        .test-links {
+            list-style: none;
+            padding: 0;
+        }
+        .test-links li {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f1f8ff;
+            border-radius: 4px;
+        }
+        .test-links a {
+            color: #0366d6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .test-links a:hover {
+            text-decoration: underline;
+        }
+        .status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status.should-work {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.should-not-work {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code {
+            background: #f6f8fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: 85%;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔧 GitHub Patch Downloader 测试指南</h1>
+        <p>使用以下测试用例验证插件功能</p>
+    </div>
+
+    <div class="instructions">
+        <h3>📋 测试前准备</h3>
+        <ol>
+            <li>确保已按照README.md安装了插件</li>
+            <li>在浏览器扩展管理页面确认插件已启用</li>
+            <li>按F12打开开发者工具，查看Console输出</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h3>✅ 正向测试用例（应该显示下载按钮）</h3>
+        <ul class="test-links">
+            <li>
+                <span class="status should-work">应该工作</span>
+                <a href="https://github.com/microsoft/vscode/commit/1234567890abcdef" target="_blank">
+                    VS Code项目的commit页面示例
+                </a>
+                <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                    测试大型项目的commit处理
+                </div>
+            </li>
+            <li>
+                <span class="status should-work">应该工作</span>
+                <a href="https://github.com/facebook/react/commit/abcdef1234567890" target="_blank">
+                    React项目的commit页面示例
+                </a>
+                <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                    测试流行开源项目兼容性
+                </div>
+            </li>
+            <li>
+                <span class="status should-work">应该工作</span>
+                <a href="https://github.com/nodejs/node/commit/fedcba0987654321" target="_blank">
+                    Node.js项目的commit页面示例
+                </a>
+                <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                    测试不同类型的代码修改
+                </div>
+            </li>
+        </ul>
+        <p><strong>预期结果：</strong>页面加载完成后，在commit信息区域应该出现"下载Patch"按钮</p>
+    </div>
+
+    <div class="test-section">
+        <h3>❌ 负向测试用例（不应该显示下载按钮）</h3>
+        <ul class="test-links">
+            <li>
+                <span class="status should-not-work">不应该工作</span>
+                <a href="https://github.com/microsoft/vscode" target="_blank">
+                    repository主页
+                </a>
+            </li>
+            <li>
+                <span class="status should-not-work">不应该工作</span>
+                <a href="https://github.com/microsoft/vscode/issues" target="_blank">
+                    Issues页面
+                </a>
+            </li>
+            <li>
+                <span class="status should-not-work">不应该工作</span>
+                <a href="https://github.com/microsoft/vscode/pulls" target="_blank">
+                    Pull Requests页面
+                </a>
+            </li>
+            <li>
+                <span class="status should-not-work">不应该工作</span>
+                <a href="https://github.com" target="_blank">
+                    GitHub首页
+                </a>
+            </li>
+        </ul>
+        <p><strong>预期结果：</strong>这些页面不应该出现"下载Patch"按钮</p>
+    </div>
+
+    <div class="test-section">
+        <h3>🔄 SPA路由测试</h3>
+        <p>测试GitHub单页应用的路由跳转：</p>
+        <ol>
+            <li>从repository主页点击进入某个commit页面</li>
+            <li>观察是否出现下载按钮</li>
+            <li>使用浏览器后退按钮返回</li>
+            <li>再次进入commit页面</li>
+            <li>验证按钮是否重新出现</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h3>📥 下载功能测试</h3>
+        <ol>
+            <li>在有效的commit页面点击"下载Patch"按钮</li>
+            <li>观察按钮状态变化（应该显示"生成中..."）</li>
+            <li>检查浏览器下载文件夹是否有新的 <span class="code">.patch</span> 文件</li>
+            <li>验证文件名格式：<span class="code">commit-title-shortsha.patch</span></li>
+            <li>用文本编辑器打开patch文件，检查内容是否合理</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h3>🎨 主题兼容性测试</h3>
+        <p>在GitHub设置中切换主题，测试按钮样式：</p>
+        <ol>
+            <li>访问 <a href="https://github.com/settings/appearance" target="_blank">GitHub外观设置</a></li>
+            <li>在浅色和深色主题间切换</li>
+            <li>返回commit页面检查按钮样式是否正常</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h3>🐛 常见问题调试</h3>
+        <ul>
+            <li><strong>按钮没出现：</strong>检查Console是否有错误，尝试刷新页面</li>
+            <li><strong>下载失败：</strong>检查网络连接，确认对该repository有访问权限</li>
+            <li><strong>文件内容错误：</strong>与GitHub原生 <span class="code">.patch</span> URL对比</li>
+            <li><strong>样式异常：</strong>检查是否有其他插件冲突</li>
+        </ul>
+    </div>
+
+    <div class="instructions">
+        <h3>📝 测试报告</h3>
+        <p>请在每个测试用例后记录结果：</p>
+        <ul>
+            <li>✅ 通过</li>
+            <li>❌ 失败</li>
+            <li>⚠️ 部分通过（记录具体问题）</li>
+        </ul>
+    </div>
+
+    <script>
+        // 简单的测试辅助脚本
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('GitHub Patch Downloader 测试页面已加载');
+            
+            // 检查是否在GitHub页面
+            if (window.location.hostname === 'github.com') {
+                console.log('当前在GitHub页面，插件应该能正常工作');
+            } else {
+                console.log('当前不在GitHub页面，请使用提供的测试链接');
+            }
+        });
+    </script>
+</body>
+</html>
